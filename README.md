@@ -1,48 +1,51 @@
-# dotfiles
+# dot-files
 
-Mac setup and configuration files. Everything needed to get a development environment running from scratch on Apple Silicon.
+My Mac setup for Apple Silicon: the shell config, the Homebrew packages I put on every machine, a git config
+template, and the macOS defaults I change first.
 
----
+Read through it before you run anything. It's set up the way I like it, and `macos/defaults.sh` changes system
+settings.
 
-## What's in here
+## What's here
 
-| File/Folder | What it does |
+| File | What it does |
 |---|---|
-| `.zshrc` | Shell config — aliases, PATH, prompt |
-| `Brewfile` | All Homebrew packages, casks, and tools |
-| `git/.gitconfig` | Global git config (no personal info) |
-| `macos/defaults.sh` | macOS system preference tweaks via `defaults write` |
-| `launchagents/` | Personal launchd automation agents |
+| `.zshrc` | Homebrew on the PATH, history settings, aliases (navigation, git, Finder, launchd logs, Homebrew, network) and a prompt that shows the git branch |
+| `Brewfile` | CLI tools (fswatch, jq, gh, nmap, mtr and friends), Node, Python, SwiftLint, and a few apps: VS Code, iTerm2, GitHub Desktop, UTM |
+| `git/.gitconfig` | Git defaults and short aliases. The name and email are placeholders, so fill in your own |
+| `macos/defaults.sh` | Finder, Dock, screenshot, keyboard, trackpad, Safari and Activity Monitor tweaks through `defaults write` |
 
----
+## New Mac setup
 
-## Setup on a new Mac
-
-**1. Install Homebrew:**
-```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
-
-**2. Install everything from the Brewfile:**
-```bash
-brew bundle --file=Brewfile
-```
-
-**3. Apply macOS defaults:**
-```bash
-bash macos/defaults.sh
-```
-
-**4. Symlink dotfiles:**
-```bash
-ln -s $(pwd)/.zshrc ~/.zshrc
-ln -s $(pwd)/git/.gitconfig ~/.gitconfig
-```
-
----
+1. Install Homebrew:
+   ```bash
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   ```
+2. Install everything in the Brewfile:
+   ```bash
+   brew bundle --file=Brewfile
+   ```
+3. Apply the macOS defaults. This restarts Finder, the Dock and SystemUIServer:
+   ```bash
+   bash macos/defaults.sh
+   ```
+4. Link the dotfiles:
+   ```bash
+   ln -s "$(pwd)/.zshrc" ~/.zshrc
+   ln -s "$(pwd)/git/.gitconfig" ~/.gitconfig
+   ```
 
 ## Notes
 
-- Built for Apple Silicon (M-series) Macs
-- Assumes Homebrew installed at `/opt/homebrew`
-- All personal info removed — update git/.gitconfig with your own details before use
+- Assumes Homebrew at `/opt/homebrew`, where it installs on Apple Silicon.
+- `defaults.sh` saves screenshots to the Desktop on purpose: the screenshot organizer in
+  [mac-automations](https://github.com/Sparky-Venture-Labs/mac-automations) files them from there, and two aliases in
+  `.zshrc` tail that repo's logs.
+- `.gitconfig` points `excludesfile` at `~/.gitignore_global`, which isn't in this repo. Make your own or drop the
+  line.
+- `brew bundle` is built into current Homebrew, so the `tap "homebrew/bundle"` line at the top of the Brewfile isn't
+  needed anymore. If it errors, delete it.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
