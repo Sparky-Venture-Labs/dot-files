@@ -1,9 +1,9 @@
 # dot-files
 
-My Mac setup for Apple Silicon: the shell config, the Homebrew packages I put on every machine, a git config
-template, and the macOS defaults I change first.
+Our Mac setup for Apple Silicon: the shell config, the Homebrew packages we put on every machine, a git config
+template, and the macOS defaults we change first.
 
-Read through it before you run anything. It's set up the way I like it, and `macos/defaults.sh` changes system
+Read through it before you run anything. It's set up the way we like it, and `macos/defaults.sh` changes system
 settings.
 
 ## What's here
